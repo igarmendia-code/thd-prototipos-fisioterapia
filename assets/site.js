@@ -18,7 +18,7 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>drops.forEa
     a.onfinish=a.oncancel=()=>active.delete(a);
   };
   document.querySelectorAll('.hero .hero-copy,.hero .appointment,.inner-hero .inner-copy,.inner-hero .appointment').forEach((el,i)=>run(el,i*90,true));
-  const selectors=['.section .heading','.services .service','.steps .step','.about .about-copy','.about .about-photo','.detail-layout .detail-copy','.detail-layout .feature-photo','.include .grid>article','.related .grid>article','.location .zone','.directory-zones .grid>article','.faq-list','.contact-copy','.contact .appointment','.gallery-page figure','.inner-close .wrap'];
+  const selectors=['.section .heading','.services .service','.condition-row','.steps .step','.about .about-copy','.about .about-photo','.detail-layout .detail-copy','.detail-layout .feature-photo','.include .grid>article','.related .grid>article','.location .zone','.directory-zones .grid>article','.faq-list','.contact-copy','.contact .appointment','.gallery-page figure','.inner-close .wrap'];
   const targets=[...new Set(document.querySelectorAll(selectors.join(',')))].filter(el=>!el.closest('.hero,.inner-hero'));
   const observer=new IntersectionObserver(entries=>{
     const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
