@@ -51,3 +51,19 @@
 
 /* Sin rutas de navegación visibles */
 .crumb{display:none!important}
+
+/* Menú de especialidades y zonas */
+.navrow .links{gap:20px}
+.nav-drop{position:relative;border:0;margin:0}
+.nav-drop>summary{display:flex;align-items:center;gap:5px;padding:0;min-height:44px;list-style:none;font-weight:600;font-size:14px;white-space:nowrap;cursor:pointer}
+.nav-drop>summary::after{display:none;content:none}
+.nav-drop>summary::-webkit-details-marker{display:none}
+.nav-drop>summary svg{flex:none;transition:transform .15s}
+.nav-drop[open]>summary svg{transform:rotate(180deg)}
+.nav-drop[open]>summary{color:var(--brand)}
+.nav-dropdown{position:absolute;top:100%;left:-14px;min-width:265px;max-width:min(340px,calc(100vw - 32px));padding:7px 0;background:white;border:1px solid var(--line);box-shadow:0 8px 20px #203c3714;z-index:30}
+.navrow .nav-dropdown a{display:block;white-space:normal;padding:10px 14px;font-size:14px;line-height:1.4;font-weight:500;text-decoration:none}
+.navrow .nav-dropdown a:hover,.navrow .nav-dropdown a:focus-visible{background:var(--soft);text-decoration:none}
+.navrow .nav-dropdown .nav-all{font-weight:700;color:var(--brand);border-bottom:1px solid var(--line);margin-bottom:4px}
+@media(min-width:961px) and (max-width:1100px){.navrow .links{gap:12px}.navrow .links>a,.nav-drop>summary{font-size:13px}}
+@media(max-width:960px){.navrow>.btn{display:none}.menu-toggle{display:block}.navrow .links{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:12px 20px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 90px);overflow:auto}.navrow .links.open{display:flex}.navrow .links>a,.nav-drop>summary{font-size:16px;padding:12px 0;min-height:48px;border-bottom:1px solid var(--line)}.nav-drop>summary{justify-content:space-between}.nav-dropdown{position:static;min-width:0;max-width:none;border:0;box-shadow:none;padding:4px 0 8px 12px}.navrow .nav-dropdown a{padding:12px 8px;min-height:44px;border-bottom:0}.navrow .nav-dropdown .nav-all{border-bottom:1px solid var(--line)}}
