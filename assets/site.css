@@ -67,3 +67,24 @@
 .navrow .nav-dropdown .nav-all{font-weight:700;color:var(--brand);border-bottom:1px solid var(--line);margin-bottom:4px}
 @media(min-width:961px) and (max-width:1100px){.navrow .links{gap:12px}.navrow .links>a,.nav-drop>summary{font-size:13px}}
 @media(max-width:960px){.navrow>.btn{display:none}.menu-toggle{display:block}.navrow .links{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:12px 20px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 90px);overflow:auto}.navrow .links.open{display:flex}.navrow .links>a,.nav-drop>summary{font-size:16px;padding:12px 0;min-height:48px;border-bottom:1px solid var(--line)}.nav-drop>summary{justify-content:space-between}.nav-dropdown{position:static;min-width:0;max-width:none;border:0;box-shadow:none;padding:4px 0 8px 12px}.navrow .nav-dropdown a{padding:12px 8px;min-height:44px;border-bottom:0}.navrow .nav-dropdown .nav-all{border-bottom:1px solid var(--line)}}
+
+/* Movimiento suave, sin modificar la composición ni ocultar contenido. */
+@media(prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+  .btn span[aria-hidden="true"],.service-content a span[aria-hidden="true"]{display:inline-block;transition:transform .22s ease}
+  .service-photo img,.feature-photo img,.about-photo img,.gallery-page figure img{transition:transform .55s cubic-bezier(.2,.65,.25,1)}
+  .service-content a,.navrow .nav-dropdown a,.contact-method{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+  .appointment input,.appointment select,.appointment textarea{transition:border-color .2s ease,background-color .2s ease}
+  .nav-drop[open]>.nav-dropdown{animation:navEnter .19s cubic-bezier(.2,.65,.25,1) both}
+  .faq-list details[open]>p{animation:answerEnter .24s ease-out both}
+  .faq-list summary::after{transition:color .2s ease}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:hover span[aria-hidden="true"],.service-content a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+  .service:hover .service-photo img,.gallery-page figure:hover img{transform:scale(1.035)}
+  .service:hover .service-content a{color:var(--accent)}
+  .contact-method:hover{border-color:var(--brand)}
+}
+@keyframes navEnter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes answerEnter{from{opacity:.45;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.nav-drop>summary svg,.btn,.service-photo img,.gallery-page figure img{transition:none!important;animation:none!important}}
