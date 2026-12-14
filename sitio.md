@@ -19,3 +19,11 @@ Prototipo HTML sin integraciones. Mantener noindex mientras no se confirmen los 
 - privacidad/
 - calificanos/
 - 
+
+## Padecimientos añadidos
+- /padecimientos/
+- /padecimientos/ciatica/
+- /padecimientos/fascitis-plantar/
+- /padecimientos/esguince-de-tobillo/
+
+21 páginas HTML: 19 de contenido y 2 complementarias; mantener noindex hasta confirmar datos reales y revisar contenido clínico.
